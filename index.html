@@ -58,7 +58,12 @@ button.s{background:var(--bd);color:var(--tx);box-shadow:none}button.x{backgroun
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.fg{border-radius:99px;padding:4px 11px;font-size:12px}.fg.g{background:#dcf5e7;color:#1d7a4a}.fg.r{background:#fde0e3;color:#b3283c}.fg u{cursor:pointer;opacity:.6;text-decoration:none;margin-inline-start:4px}
 .in{display:flex;gap:6px}.in select{width:130px}.in input{flex:1}.in2{display:grid;gap:6px;grid-template-columns:1fr 1fr;margin-top:8px}.in2 input:nth-child(3),.in2 button{grid-column:1/-1}
 .ac2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ac2 button{flex:1}
-@media(max-width:860px){.app{display:block;padding:0}aside{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;border-radius:0 0 26px 26px;padding:10px;gap:3px;overflow-x:auto}.me,.lg{display:none}aside a{padding:9px 13px}main{padding:14px}.hero img{height:150px}}
+.sb{font-size:13px;margin-top:5px;display:flex;gap:6px;align-items:center}.sb.dn2{opacity:.5;text-decoration:line-through}.sb u{cursor:pointer;opacity:.5;text-decoration:none}.sbb{background:none;color:var(--p);box-shadow:none;padding:2px 0;font-size:12px}
+.tb,.ov{display:none}
+@media(max-width:860px){.app{display:block;padding:0}.tb{display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;z-index:4;background:var(--bg)}.tb .lg{margin:0;color:var(--p);font-size:18px}.tb button{padding:8px 14px;font-size:18px}
+aside{position:fixed;top:0;bottom:0;right:0;width:270px;height:100%;z-index:20;border-radius:30px 0 0 30px;transform:translateX(105%);transition:transform .28s ease}
+body.mo aside{transform:none}.ov{position:fixed;inset:0;background:rgba(30,10,40,.4);z-index:19}body.mo .ov{display:block}
+main{padding:14px}.hero img{height:150px}}
 </style>
 </head>
 <body>
@@ -77,7 +82,7 @@ const nf=n=>(+n||0).toLocaleString('fa-IR');
 const days=d=>Math.round((new Date(d+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const find=(a,i)=>a.find(x=>x.id===i);
-let V=location.hash.slice(1)||'home',open=false,ED=null,chg=false,TF='all',F={len:25,left:1500,run:false,t:null};
+let V=location.hash.slice(1)||'home',open=false,ED=null,chg=false,TF='all',F={len:25,br:5,mode:'f',left:1500,run:false,t:null};
 let chat=[{r:'s',t:'سلام! من Sia هستم. بنویس «کار: مطالعه» یا «تقسیم: پروژه دانشگاه» یا از دکمه‌های پایین استفاده کن.'}];
 const CATS=['شخصی','دانشگاه','برنامه‌نویسی','سلامت','کار'];
 const MODS={
@@ -92,7 +97,9 @@ const QUO=['هر قدم کوچک، یک پیروزی است.','امروز فقط
 const apply=()=>{const r=document.documentElement;r.dataset.t=S.u?.theme||'pink';r.dataset.d=S.u?.dark?'on':'off'};
 function streak(h){let n=0,d=new Date();d.setHours(12);if(!h.days.includes(iso(d)))d.setDate(d.getDate()-1);while(h.days.includes(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
 const tm=()=>String(Math.floor(F.left/60)).padStart(2,'0')+':'+String(F.left%60).padStart(2,'0');
-const pct=()=>Math.round((1-F.left/(F.len*60))*100);
+const tot=()=>(F.mode==='f'?F.len:F.br)*60;
+const pct=()=>Math.round((1-F.left/tot())*100);
+const CL=['#c9a8f5','#ffb3c8','#ffd98a','#a9cdf8','#a8e0c0','#f6a3c7','#b79df0'];
 const fld=(fs,v={})=>fs.map(([n,l,t])=>{const x=E(v[n]??'');
  if(t==='area')return `<textarea name="${n}" placeholder="${l}" rows="2">${x}</textarea>`;
  if(Array.isArray(t))return `<label class="mu">${l}</label><select name="${n}">${t.map(o=>`<option ${v[n]===o?'selected':''}>${o}</option>`).join('')}</select>`;
@@ -104,6 +111,11 @@ function cal(){const pf=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric
  const set=new Set(S.tasks.filter(x=>!x.done).map(x=>x.d));let h='<em>ش</em><em>ی</em><em>د</em><em>س</em><em>چ</em><em>پ</em><em>ج</em>'+'<b></b>'.repeat((s.getDay()+1)%7);
  for(let c=new Date(s);pp(c).month===m;c.setDate(c.getDate()+1)){const k=iso(c);h+=`<b class="${k===today()?'t':''} ${set.has(k)?'d':''}">${nf(pp(c).day)}</b>`}
  return `<h2>${new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(now)}</h2><div class="cal">${h}</div>`}
+const MOODS=['😊 خوب','😌 آرام','😐 معمولی','😔 غمگین','😤 عصبی'];
+function dform(){const ed=ED&&ED.k==='diary'?find(S.diary,ED.id):null;return `<form class="c" data-f="diary"><h2>${ed?'ویرایش خاطره':'خاطره امروز'}</h2><select name="m">${MOODS.map(o=>`<option ${ed&&ed.m===o?'selected':''}>${o}</option>`).join('')}</select><textarea name="t" rows="4" placeholder="امروز چطور بود؟ بابت چه چیزی سپاسگزاری؟" required>${E(ed?ed.t:'')}</textarea><button>${ed?'ذخیره تغییرات':'ذخیره'}</button>${ed?' <button type="button" class="s" data-a="ce">انصراف</button>':''}</form>`}
+function SUB(x){const L=x.sub||[],d=L.filter(y=>y.done).length;return (L.length?`<div class="mu">زیرتسک‌ها: ${nf(d)}/${nf(L.length)}</div>`:'')+L.map((y,j)=>`<div class="sb ${y.done?'dn2':''}"><input type="checkbox" data-a="st" data-i="${x.id}" data-n="${j}" ${y.done?'checked':''}> ${E(y.t)} <u data-a="sd" data-i="${x.id}" data-n="${j}">✕</u></div>`).join('')+`<button class="sbb" data-a="sa" data-i="${x.id}">+ زیرتسک</button>`}
+function fchart(){const D=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-6+i);return{l:d.toLocaleDateString('fa-IR',{weekday:'short'}),m:S.focus.filter(x=>x.d===iso(d)).reduce((a,x)=>a+x.m,0)}});const mx=Math.max(1,...D.map(x=>x.m));
+ return `<div class="c"><h2>تمرکز این هفته</h2><div class="bars">${D.map((x,i)=>`<div><i style="height:${x.m/mx*100}%;background:${CL[i]}"></i>${x.l}<br>${nf(x.m)}</div>`).join('')}</div><p class="mu" style="margin-top:8px">جمع امروز: ${nf(D[6].m)} دقیقه</p></div>`}
 function view(){
  const t=S.tasks,dn=t.filter(x=>x.done).length,od=t.filter(x=>!x.done&&x.d<today()).length,op=t.length-dn,pc=t.length?Math.round(dn/t.length*100):0;
  if(V==='home'){const n=new Date(),hr=n.getHours(),fm=S.focus.reduce((a,x)=>a+x.m,0),bs=Math.max(0,...S.habits.map(streak));
@@ -119,13 +131,13 @@ function view(){
  if(V==='day'){const L=t.filter(x=>TF==='all'||(TF==='open'&&!x.done)||(TF==='done'&&x.done)||(TF==='late'&&!x.done&&x.d<today())).sort((a,b)=>a.d.localeCompare(b.d));
   return `<h1>✅ برنامه من</h1><form class="c" data-f="task"><input name="t" placeholder="چه کاری باید انجام بدی؟" required><div class="row"><input name="d" type="date" value="${today()}"><select name="pr"><option value="mid">اولویت متوسط</option><option value="high">مهم 🔥</option><option value="low">کم</option></select><select name="c">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><button>افزودن تسک</button></form>
   <div class="c"><div class="row" style="margin-bottom:10px">${[['all','همه'],['open','باز'],['done','انجام‌شده'],['late','عقب‌افتاده']].map(([k,l])=>`<button class="${TF===k?'':'s'}" data-a="tf" data-i="${k}">${l}</button>`).join('')}</div><div class="bar"><i style="width:${pc}%"></i></div>
-  ${L.map(x=>`<div class="r ${x.done?'done':''}"><input type="checkbox" data-a="tg" data-i="${x.id}" ${x.done?'checked':''}><span>${x.pr==='high'?'🔥 ':''}${E(x.t)} <span class="chip">${E(x.c||'شخصی')}</span><br><small>${fa(x.d)}${!x.done&&x.d<today()?' · عقب‌افتاده':''}</small></span><button class="x" data-a="et" data-i="${x.id}">✎</button><button class="x" data-a="mv" data-i="${x.id}" title="انتقال به فردا">⏭</button><button class="x" data-a="dt" data-i="${x.id}">✕</button></div>`).join('')||'<p class="mu">چیزی برای نمایش نیست.</p>'}</div>`}
+  ${L.map(x=>`<div class="r ${x.done?'done':''}"><input type="checkbox" data-a="tg" data-i="${x.id}" ${x.done?'checked':''}><span>${x.pr==='high'?'🔥 ':''}${E(x.t)} <span class="chip">${E(x.c||'شخصی')}</span><br><small>${fa(x.d)}${!x.done&&x.d<today()?' · عقب‌افتاده':''}</small>${SUB(x)}</span><button class="x" data-a="et" data-i="${x.id}">✎</button><button class="x" data-a="mv" data-i="${x.id}" title="انتقال به فردا">⏭</button><button class="x" data-a="dt" data-i="${x.id}">✕</button></div>`).join('')||'<p class="mu">چیزی برای نمایش نیست.</p>'}</div>`}
  if(V==='habits'){const D=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-6+i);return[iso(d),d.toLocaleDateString('fa-IR',{weekday:'narrow'})]});
   return `<h1>🔥 عادت‌ها</h1><form class="c" data-f="habit"><input name="n" placeholder="عادت جدید، مثلاً مطالعه یا ورزش" required><button>ساخت عادت</button></form>${S.habits.map(h=>`<div class="c"><div class="r" style="border:0"><span><b>${E(h.name)}</b><br><small>🔥 ${nf(streak(h))} روز پیاپی · ${nf(h.days.length)} بار انجام‌شده · هر روز یک شروع تازه است</small></span><button class="x" data-a="dh" data-i="${h.id}">✕</button></div><div class="wk">${D.map(([k,l])=>`<div>${l}<button class="${h.days.includes(k)?'on':''}" data-a="hb" data-i="${h.id}" data-d="${k}">${h.days.includes(k)?'✓':''}</button></div>`).join('')}</div></div>`).join('')}`}
- if(V==='focus')return `<h1>⏱️ اتاق تمرکز</h1><div class="c"><div class="ring" id="rg" style="--v:${pct()}"><div id="tm">${tm()}</div></div><div class="row" style="justify-content:center;max-width:320px;margin:auto"><button data-a="fs">${F.run?'توقف':'شروع'}</button><button class="s" data-a="fr">ریست</button></div><br><div class="row" style="max-width:320px;margin:auto">${[15,25,50].map(m=>`<button class="s" data-a="fp" data-i="${m}">${nf(m)} دقیقه</button>`).join('')}</div></div>
+ if(V==='focus')return `<h1>⏱️ اتاق تمرکز</h1><div class="c"><div class="mu" style="text-align:center">${F.mode==='f'?'🎯 زمان تمرکز':'🌿 زمان استراحت'}</div><div class="ring" id="rg" style="--v:${pct()}"><div id="tm">${tm()}</div></div><div class="row" style="justify-content:center;max-width:320px;margin:auto"><button data-a="fs">${F.run?'توقف':'شروع'}</button><button class="s" data-a="fr">ریست</button></div><br><div class="row" style="max-width:320px;margin:auto">${[15,25,50].map(m=>`<button class="s" data-a="fp" data-i="${m}">${nf(m)} دقیقه</button>`).join('')}</div><br><div class="row" style="max-width:320px;margin:auto">${[5,10].map(m=>`<button class="s" data-a="fb" data-i="${m}">🌿 ${nf(m)} دقیقه استراحت</button>`).join('')}${F.mode==='b'?'<button class="s" data-a="fk">رد کردن استراحت</button>':''}</div></div>${fchart()}
   <div class="c"><h2>جلسه‌های اخیر</h2>${S.focus.slice(-6).reverse().map(x=>`<div class="r"><span>${fa(x.d)}</span><b>${nf(x.m)} دقیقه</b></div>`).join('')||'<p class="mu">هنوز جلسه‌ای تموم نشده.</p>'}</div>`;
  if(V==='sia')return `<h1>✨ Sia AI</h1><div class="c"><div class="me2" id="me">${chat.map(m=>`<div class="m ${m.r}">${E(m.t)}</div>`).join('')}</div><div class="row" style="margin:10px 0">${['برنامه امروز من چیه؟','عادت خوب پیشنهاد بده','تقسیم: پروژه دانشگاه','کار: مطالعه یک ساعت'].map(q=>`<button class="s" data-a="sq" data-q="${q}">${q}</button>`).join('')}</div><form data-f="sia" class="in"><input name="q" placeholder="پیام بنویس…" required><button>ارسال</button></form><p class="mu">دستیار محلی بدون سرور است؛ هوش مصنوعی واقعی به بک‌اند امن نیاز دارد.</p></div>`;
- if(V==='diary')return `<h1>📔 خاطرات</h1><form class="c" data-f="diary"><select name="m"><option>😊 خوب</option><option>😌 آرام</option><option>😐 معمولی</option><option>😔 غمگین</option><option>😤 عصبی</option></select><textarea name="t" rows="4" placeholder="امروز چطور بود؟ بابت چه چیزی سپاسگزاری؟" required></textarea><button>ذخیره</button></form><input id="q" placeholder="🔍 جست‌وجو در خاطرات…" data-a="ds">${[...S.diary].reverse().map(x=>`<div class="c dy"><div class="r" style="border:0"><span><b>${E(x.m)}</b> <small>${fa(x.d)}</small><br>${E(x.t)}</span><button class="x" data-a="dd" data-i="${x.id}">✕</button></div></div>`).join('')}`;
+ if(V==='diary')return `<h1>📔 خاطرات</h1>${dform()}<input id="q" placeholder="🔍 جست‌وجو در خاطرات…" data-a="ds">${[...S.diary].reverse().map(x=>`<div class="c dy"><div class="r" style="border:0"><span><b>${E(x.m)}</b> <small>${fa(x.d)}</small><br>${E(x.t)}</span><button class="x" data-a="ec" data-k="diary" data-i="${x.id}">✎</button><button class="x" data-a="dd" data-i="${x.id}">✕</button></div></div>`).join('')}`;
  if(V==='conn')return connView();
  if(MODS[V])return colView(V);
  if(V==='settings')return `<h1>⚙️ تنظیمات</h1><div class="c"><h2>تم</h2><div class="row">${[['pink','صورتی'],['purple','بنفش'],['blue','آبی'],['green','سبز']].map(([k,l])=>`<button class="s" data-a="th" data-i="${k}">${l}</button>`).join('')}<button class="s" data-a="dk">${S.u.dark?'حالت روشن':'حالت تاریک'}</button></div></div><div class="c"><h2>ماژول لونا</h2><button class="s" data-a="lu">${S.u.luna?'غیرفعال کردن':'فعال کردن'}</button></div><div class="c"><h2>قفل خصوصی</h2><form data-f="pin" class="in"><input name="p" type="password" inputmode="numeric" placeholder="پین (حداقل ۴ رقم)"><button>ثبت</button></form>${S.u.pin?'<button class="s" data-a="np">حذف قفل</button>':''}</div><div class="c"><h2>داده‌ها</h2><div class="row"><button data-a="ex">نسخه پشتیبان</button><button class="s" data-a="av">تغییر کاراکتر</button><button class="s" data-a="wipe">حذف همه اطلاعات</button></div></div>`;
@@ -153,20 +165,20 @@ function R(){apply();const A=$('#app');
  if(!S.u||chg){A.innerHTML=onboard();return}
  if(S.u.pin&&!open){A.innerHTML=lock();return}
  if(V==='luna'&&!S.u.luna)V='home';
- A.innerHTML=`<div class="app"><aside><div class="lg"><img src="${LG}" alt="">SCHECK</div><div class="me"><img src="${AV.h[S.u.av-1]}" alt=""><div style="font-weight:700;margin-top:6px">سلام ${E(S.u.name)} 👋</div></div>${NAV.filter(n=>n[0]!=='luna'||S.u.luna).map(([k,i,l])=>`<a href="#${k}" class="${V===k?'on':''}">${i} ${l}</a>`).join('')}</aside><main>${view()}</main></div>`}
+ A.innerHTML=`<div class="app"><div class="tb"><button class="s" data-a="mn" aria-label="منو">☰</button><div class="lg"><img src="${LG}" alt="">SCHECK</div></div><div class="ov" data-a="mn"></div><aside><div class="lg"><img src="${LG}" alt="">SCHECK</div><div class="me"><img src="${AV.h[S.u.av-1]}" alt=""><div style="font-weight:700;margin-top:6px">سلام ${E(S.u.name)} 👋</div></div>${NAV.filter(n=>n[0]!=='luna'||S.u.luna).map(([k,i,l])=>`<a href="#${k}" class="${V===k?'on':''}">${i} ${l}</a>`).join('')}</aside><main>${view()}</main></div>`}
 function sia(q){let a;
  if(/^کار\s*[:：]/.test(q)){const t=q.replace(/^کار\s*[:：]\s*/,'');S.tasks.push({id:uid(),t,d:today(),pr:'mid',c:'شخصی',done:false});a='تسک «'+t+'» به برنامه امروز اضافه شد ✅'}
  else if(/^تقسیم\s*[:：]/.test(q)){const p=q.replace(/^تقسیم\s*[:：]\s*/,'');['برنامه‌ریزی و هدف‌گذاری','جمع‌آوری منابع','انجام بخش اصلی','بازبینی و اصلاح'].forEach(s=>S.tasks.push({id:uid(),t:p+' — '+s,d:today(),pr:'mid',c:'شخصی',done:false}));a='پروژه به ۴ مرحله کوچک تقسیم شد و به برنامه من رفت.'}
  else if(q.includes('عادت'))a='پیشنهاد: ۱۰ دقیقه مطالعه، یک لیوان آب بعد از بیدارشدن، یا ۵ دقیقه نوشتن خاطرات. یکی رو توی بخش عادت‌ها بساز.';
  else{const o=S.tasks.filter(x=>!x.done);a=o.length?`${nf(o.length)} تسک باز داری. پیشنهاد: اول «${(o.find(x=>x.pr==='high')||o[0]).t}» رو با یک جلسه ۲۵ دقیقه‌ای تمرکز شروع کن.`:'تسک بازی نداری. یک هدف کوچک برای امروز بنویس.'}
  chat.push({r:'u',t:q},{r:'s',t:a})}
-addEventListener('hashchange',()=>{V=location.hash.slice(1)||'home';ED=null;R();scrollTo(0,0)});
+addEventListener('hashchange',()=>{V=location.hash.slice(1)||'home';ED=null;document.body.classList.remove('mo');R();scrollTo(0,0)});
 document.addEventListener('submit',ev=>{const f=ev.target,k=f.dataset.f;if(!k)return;ev.preventDefault();const d=Object.fromEntries(new FormData(f)),i=f.dataset.i;
  if(k==='ob'){S.u={...(S.u||{theme:'pink',dark:false,pin:''}),name:d.name.trim(),av:d.av||'5',luna:!!d.luna};chg=false}
  if(k==='unlock'){if(d.p===S.u.pin)open=true;else{alert('پین درست نیست');return}}
  if(k==='task')S.tasks.push({id:uid(),t:d.t.trim(),d:d.d||today(),pr:d.pr,c:d.c,done:false});
  if(k==='habit')S.habits.push({id:uid(),name:d.n.trim(),days:[]});
- if(k==='diary')S.diary.push({id:uid(),m:d.m,t:d.t.trim(),d:today()});
+ if(k==='diary'){if(ED&&ED.k==='diary'){Object.assign(find(S.diary,ED.id),{m:d.m,t:d.t.trim()});ED=null}else S.diary.push({id:uid(),m:d.m,t:d.t.trim(),d:today()})}
  if(k==='col'){const kk=f.dataset.k,fs=kk==='conn'?CF:MODS[kk].f;if(!String(d[fs[0][0]]||'').trim()){alert('فیلد اول را پر کن');return}
   if(ED&&ED.k===kk){Object.assign(find(S.col[kk],ED.id),d);ED=null}else S.col[kk].push({id:uid(),...d})}
  if(k==='flag'){const p=find(S.col.conn,i);(p.flags=p.flags||[]).push({t:d.t,x:d.x.trim()})}
@@ -184,6 +196,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
  else if(a==='et'){const x=find(S.tasks,i),n=prompt('ویرایش تسک',x.t);if(n&&n.trim())x.t=n.trim()}
  else if(a==='mv'){const x=find(S.tasks,i),d=new Date(x.d+'T12:00:00');d.setDate(d.getDate()+1);x.d=iso(d)}
  else if(a==='tf')TF=i;
+ else if(a==='mn'){document.body.classList.toggle('mo');return}
+ else if(a==='st'){const y=find(S.tasks,i).sub[+b.dataset.n];y.done=!y.done}
+ else if(a==='sd')find(S.tasks,i).sub.splice(+b.dataset.n,1);
+ else if(a==='sa'){const n=prompt('زیرتسک جدید');if(!n||!n.trim())return;const x=find(S.tasks,i);(x.sub=x.sub||[]).push({t:n.trim(),done:false})}
  else if(a==='hb'){const h=find(S.habits,i),d=b.dataset.d;h.days=h.days.includes(d)?h.days.filter(x=>x!==d):[...h.days,d]}
  else if(a==='dh')S.habits=S.habits.filter(x=>x.id!==i);
  else if(a==='dd')S.diary=S.diary.filter(x=>x.id!==i);
@@ -194,9 +210,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
  else if(a==='df'){find(S.col.conn,i).flags.splice(+b.dataset.n,1)}
  else if(a==='dm'){find(S.col.conn,i).meets.splice(+b.dataset.n,1)}
  else if(a==='sq')sia(b.dataset.q);
- else if(a==='fs'){if(F.run){clearInterval(F.t);F.run=false}else{F.run=true;F.t=setInterval(()=>{F.left--;upd();if(F.left<=0){clearInterval(F.t);F.run=false;S.focus.push({d:today(),m:F.len});F.left=F.len*60;save();R();alert('آفرین! یک جلسه تمرکز تموم شد 🎉')}},1000)}}
- else if(a==='fr'){clearInterval(F.t);F.run=false;F.left=F.len*60}
- else if(a==='fp'){F.len=+i;if(!F.run)F.left=F.len*60}
+ else if(a==='fs'){if(F.run){clearInterval(F.t);F.run=false}else{F.run=true;F.t=setInterval(()=>{F.left--;upd();if(F.left<=0){clearInterval(F.t);F.run=false;if(F.mode==='f'){S.focus.push({d:today(),m:F.len});F.mode='b';F.left=F.br*60;save();R();alert('آفرین! جلسه تمرکز تموم شد 🎉 وقت استراحته')}else{F.mode='f';F.left=F.len*60;R();alert('استراحت تموم شد، آماده‌ای؟')}}},1000)}}
+ else if(a==='fr'){clearInterval(F.t);F.run=false;F.left=tot()}
+ else if(a==='fp'){F.len=+i;if(!F.run&&F.mode==='f')F.left=F.len*60}
+ else if(a==='fb'){F.br=+i;if(!F.run&&F.mode==='b')F.left=F.br*60}
+ else if(a==='fk'){clearInterval(F.t);F.run=false;F.mode='f';F.left=F.len*60}
  else if(a==='th')S.u.theme=i;
  else if(a==='dk')S.u.dark=!S.u.dark;
  else if(a==='lu')S.u.luna=!S.u.luna;

@@ -18,7 +18,7 @@
 ![Privacy](https://img.shields.io/badge/Data-Local%20Only-f08ab8?style=for-the-badge)
 ![RTL](https://img.shields.io/badge/Persian-RTL-3b2a5c?style=for-the-badge)
 
-### [✨ دمو زنده](https://USERNAME.github.io/scheck)
+### [✨ دمو زنده](https://sorayaua.github.io/Scheck/)
 
 </div>
 
